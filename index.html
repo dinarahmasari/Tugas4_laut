@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protect Our Oceans - Save Marine Life</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ocean-blue: #0056b3;
+            --card-blue: #4db8ff;
+            --accent-yellow: #ffcc00;
+            --white: #ffffff;
+            --white: #ffffff;
+            --text-dark: #1a202c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: #f7fafc;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background-color: var(--ocean-blue);
+            padding: 15px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo { color: white; font-weight: 800; font-size: 1.5rem; text-decoration: none; }
+        
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav ul li a { 
+            text-decoration: none; 
+            color: white; 
+            font-size: 0.9rem; 
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        nav ul li a:hover { color: var(--accent-yellow); }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('laut.jpg') no-repeat center center/cover;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            color: white;
+            margin-top: 0;
+        }
+
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; max-width: 500px; margin-bottom: 30px; }
+        
+        .btn-donate {
+            background-color: var(--accent-yellow);
+            color: var(--text-dark);
+            padding: 15px 35px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 800;
+            cursor: pointer;
+            width: fit-content;
+            transition: 0.3s ease;
+            text-transform: uppercase;
+        }
+        .btn-donate:hover { transform: scale(1.05); background-color: #ffd633; box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4); }
+
+        /* --- Common Container --- */
+        .container { padding: 80px 10%; max-width: 1400px; margin: auto; }
+
+        /* --- About & Initiatives --- */
+        .grid-split { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        
+        .initiatives-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .init-card {
+            background-color: var(--card-blue);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+        .init-card:hover { background-color: var(--ocean-blue); transform: translateY(-5px); }
+
+        /* --- Marine Biodiversity --- */
+        .marine-bio { background-color: var(--light-blue); }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+        .stat-box { background: var(--ocean-blue); color: white; padding: 20px; text-align: center; border-radius: 8px; }
+        .stat-box h3 { font-size: 1.8rem; margin-bottom: 5px; }
+
+        .feature-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        .feature-card img { width: 100%; height: 250px; object-fit: cover; }
+        .feature-card-body { padding: 25px; }
+        .feature-card-body h3 { color: var(--ocean-blue); margin-bottom: 10px; }
+        
+        /* Layout untuk Stories & Blog */
+        .stories-blog-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        .story-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .story-item:hover { transform: translateX(10px); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+
+        .story-item img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--card-blue);
+        }
+
+        .story-item h4 { font-size: 1rem; color: var(--ocean-blue); }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--ocean-blue);
+            color: white;
+            padding: 60px 10%;
+            text-align: center;
+        }
+
+        .newsletter-box {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .newsletter-box input { padding: 12px 20px; border-radius: 5px; border: none; width: 300px; font-size: 1rem; }
+        .btn-sub { background: var(--accent-yellow); border: none; padding: 12px 30px; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-sub:hover { background: #ffd633; }
+
+        /* --- MODAL STYLING (HAPUS LOCALHOST ALERT) --- */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: modalFade 0.3s ease;
+        }
+
+        @keyframes modalFade {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-box p {
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* --- Animation --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s all ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-split, .marine-bio, .stories-blog-layout { grid-template-columns: 1fr; gap: 30px; }
+            header { padding: 15px 5%; }
+            nav { display: none; }
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">WordPress</a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#initiatives">Initiatives</a></li>
+                <li><a href="#biodiversity">Biodiversity</a></li>
+                <li><a href="#stories">Blog</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1 class="reveal">PROTECT<br>OUR OCEANS</h1>
+        <p class="reveal">Pelajari bagaimana Anda dapat membantu melestarikan kehidupan laut dan ekosistem yang rapuh bersama komunitas global kami.</p>
+        <button class="btn-donate reveal" onclick="showModal('Terima kasih atas minat Anda untuk berdonasi!')">DONATE NOW</button>
+    </section>
+
+    <section id="about" class="container reveal">
+        <div class="grid-split">
+            <div>
+                <h2 style="color: var(--ocean-blue); margin-bottom: 20px;">ABOUT US</h2>
+                <p>Kami menyediakan platform global untuk menghubungkan individu dengan misi penyelamatan laut melalui edukasi, aksi lapangan, dan kampanye berkelanjutan yang berdampak nyata bagi ekosistem.</p>
+            </div>
+            <div id="initiatives">
+                <h2 style="color: var(--ocean-blue); margin-bottom: 20px;">OUR INITIATIVES</h2>
+                <div class="initiatives-grid">
+                    <div class="init-card">🌊 Plastic Free</div>
+                    <div class="init-card">🐢 Marine Life</div>
+                    <div class="init-card">🪸 Coral Reef</div>
+                    <div class="init-card">🛠 Restoration</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="biodiversity" class="marine-bio">
+        <div class="container grid-split">
+            <div class="reveal">
+                <h2 style="color: var(--ocean-blue);">MARINE BIODIVERSITY</h2>
+                <p style="margin: 20px 0;">Data statistik menunjukkan peningkatan keterlibatan masyarakat dalam upaya pelestarian laut tahun ini.</p>
+                <div class="stats-grid">
+                    <div class="stat-box"><h3>2.150</h3><p>Relawan</p></div>
+                    <div class="stat-box"><h3>8 M</h3><p>Donasi</p></div>
+                    <div class="stat-box"><h3>50%</h3><p>Target</p></div>
+                </div>
+            </div>
+            <div class="feature-card reveal">
+                <img src="pnyu.jpg" alt="Turtle">
+                <div class="feature-card-body">
+                    <h3>Endangered Sea Turtle</h3>
+                    <p>Program pemantauan dan perlindungan sarang penyu untuk meningkatkan tingkat kelangsungan hidup tukik di Pasifik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="stories" class="container">
+        <div class="stories-blog-layout">
+            <div class="stories-column reveal">
+                <h2 style="color: var(--ocean-blue); margin-bottom: 5px;">INSPIRATIONAL STORIES</h2>
+                <p style="font-size: 0.85rem; margin-bottom: 30px; opacity: 0.7;">Kisah nyata dari para relawan kami di seluruh dunia.</p>
+                
+                <div class="story-item">
+                    <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&q=80&w=100" alt="Volunteer 1">
+                    <div>
+                        <h4>A Volunteer's Journey</h4>
+                        <p style="color: var(--card-blue); font-size: 0.8rem; font-weight: bold;">Ocean Lover</p>
+                    </div>
+                </div>
+
+                <div class="story-item">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=100" alt="Volunteer 2">
+                    <div>
+                        <h4>Community Action</h4>
+                        <p style="color: var(--card-blue); font-size: 0.8rem; font-weight: bold;">Local Leader</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-column reveal">
+                <h2 style="color: var(--ocean-blue); margin-bottom: 25px;">FROM THE BLOG</h2>
+                <div class="feature-card" style="background: #ffffff;">
+                    <img src="tnman.jpg" alt="Coral Reef">
+                    <div class="feature-card-body">
+                        <h3 style="font-size: 1.2rem;">The Impact of Plastic Pollution</h3>
+                        <p style="font-size: 0.85rem; opacity: 0.7;">Bagaimana sampah plastik mikro mengancam rantai makanan laut dan kesehatan manusia.</p>
+                        <p style="font-size: 0.75rem; margin-top: 15px; font-weight: bold; color: var(--card-blue);">April 19, 2026</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="customModal" class="modal-overlay">
+        <div class="modal-box">
+            <p id="modalMessage">Pesan Muncul di Sini</p>
+            <button onclick="closeModal()" class="btn-sub">OKE</button>
+        </div>
+    </div>
+
+    <footer>
+        <h3 class="reveal">JOIN THE MOVEMENT — HELP SAVE OUR OCEANS TODAY!</h3>
+        <div class="newsletter-box reveal">
+            <input type="email" placeholder="Masukkan Email Anda">
+            <button class="btn-sub" onclick="showModal('Terima kasih sudah berlangganan newsletter kami!')">SUBSCRIBE</button>
+        </div>
+        <p style="margin-top: 40px; font-size: 0.8rem; opacity: 0.6;">&copy; 2026 Ocean Blue Foundation. Dibuat untuk kelestarian laut.</p>
+    </footer>
+
+    <script>
+        // 1. Fungsi Modal Kustom (Tanpa teks localhost)
+        function showModal(pesan) {
+            document.getElementById('modalMessage').innerText = pesan;
+            document.getElementById('customModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').style.display = 'none';
+        }
+
+        // Tutup modal jika user klik di luar kotak modal
+        window.onclick = function(event) {
+            var modal = document.getElementById('customModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // 2. Fungsi Smooth Scroll Navigasi
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                const offset = 70; 
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - offset,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 3. Fungsi Reveal Animation saat Scroll
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        window.addEventListener("load", reveal);
+    </script>
+</body>
+</html>
